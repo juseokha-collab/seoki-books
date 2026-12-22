@@ -50,6 +50,27 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
 .pills{display:flex;gap:6px;flex-wrap:wrap}
 .pill{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:1.05rem;padding:5px 14px;border-radius:999px;color:var(--muted)}
 .pill[aria-pressed="true"]{background:var(--gold);color:#fff}
+.castLink{display:inline-block;vertical-align:middle;margin-left:12px;letter-spacing:0;font-family:var(--f-hand);font-size:.95rem;line-height:1.2;color:var(--accent);text-decoration:none;padding:3px 11px;border:1.5px solid var(--accent);border-radius:999px;white-space:nowrap}
+.castLink:hover{background:var(--accent);color:#fff}
+#castView{padding:12px clamp(16px,3vw,32px) 40px;max-width:1200px;margin:0 auto}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.cbar h2{font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0;color:var(--fg)}
+.cbar .back{text-decoration:none}
+.cintro{font-family:var(--f-body);color:var(--muted);margin:4px 0 18px;font-size:.98rem}
+.cgroup{font-family:var(--f-display);font-weight:400;font-size:1.15rem;color:var(--gold);margin:22px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px var(--shadow)}
+.ccard .por{aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--paper)}
+.ccard .por svg{width:100%;height:100%;display:block}
+.ccard h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.25rem;color:var(--fg)}
+.ccard .role{margin:0;font-family:var(--f-body);font-size:.9rem;color:var(--muted);line-height:1.45}
+.ccard .stg{display:flex;flex-wrap:wrap;gap:4px}
+.ccard .stg button{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:.95rem;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--fg)}
+.ccard .stg button[aria-pressed="true"]{background:var(--gold);color:#fff}
+.ccard .eps{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.ccard .eps a{font-family:var(--f-hand);font-size:.95rem;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:1px 7px}
+.ccard .eps a:hover{background:var(--accent);color:#fff}
+@media (max-width:640px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ccard{padding:9px}.ccard h3{font-size:1.1rem}.ccard .role{font-size:.82rem}.castLink{font-size:.85rem;padding:2px 9px;margin-left:8px}}
 .pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .stage{background:var(--stage);display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:clamp(16px,3vw,32px);align-items:end;padding:26px clamp(16px,3vw,32px) 0;position:relative}
 .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(var(--line),transparent);opacity:.9}
@@ -190,7 +211,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
 <div class="wrap">
   <section id="shelfView" class="home">
     <div class="hbar">
-      <div class="logo">석이의 <span>그림책장</span></div>
+      <div class="logo">석이의 <span>그림책장</span><a class="castLink" href="#cast">등장인물</a></div>
       <div class="pills" id="pills" role="group" aria-label="시절별 보기"></div>
       <div class="count" id="count"></div>
     </div>
@@ -216,6 +237,12 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
       <div class="sortbar" role="group" aria-label="정렬"><button class="sbtn" data-s="no" aria-pressed="true">회차순</button><button class="sbtn" data-s="year" aria-pressed="false">연도순</button></div>
       <div class="rail" id="rail"></div>
     </div>
+  </section>
+
+  <section id="castView" hidden>
+    <div class="cbar"><a class="back" href="#">← 책장으로</a><h2>등장인물</h2><span></span></div>
+    <p class="cintro">석이의 그림책에 나오는 사람들이에요. 시절 버튼을 누르면 그때 모습으로 바뀌고, 아래 화 번호를 누르면 그 이야기로 가요.</p>
+    <div id="castList"></div>
   </section>
 
   <section id="reader" hidden>
@@ -1931,8 +1958,46 @@ function draw(){
   $('dots').innerHTML=s.map((_,i)=>`<button aria-label="${i===0?'표지':i===s.length-1?'끝':i+'장'}" aria-current="${i===idx}" data-i="${i}"></button>`).join('');
   $('dots').querySelectorAll('button').forEach(b=>b.onclick=()=>{idx=+b.dataset.i;draw();});
 }
+const CAST=[
+ ['가족',[
+  ['석이','이 그림책의 주인공. 골목대장에서 반장으로, 기타 동아리 회장에서 HRD 전문가로.',[[SEOK7,'1978'],[SEOK,'1983'],[SEOK90,'1990'],[SEOK95,'1995'],[SEOK27,'2000'],[SEOK35,'2006'],[SEOK41,'2012'],[SEOK50,'2019'],[SEOK55,'2026']],'all'],
+  ['진아','석이의 아내. 1990년 ICGE에 마지막으로 이름을 적은 단발머리 1학년 제자.',[[JINA,'1990'],[JINA93,'1993'],[JINA95,'1995'],[JINA30,'2005'],[JINAW,'2010'],[JINA19,'2019'],[JINA55,'2026']],[2,3,6,7,11,15,16,17]],
+  ['윤서','석이와 진아의 딸(2005년생). 제물포 마당 있는 집에서 누렁이·흰둥이와 자랐어요.',[[YUNSEO,'아기'],[YS5,'2010'],[YS14,'2019'],[YUNSEO20,'스무 살']],[3,4,6,7,15,16]],
+  ['아버지','1941년생. 출퇴근 버스 운전대를 잡고 가족을 지킨 분. 2014년 1월 하늘나라로.',[[DAD_M,'운전하던 시절'],[DAD_O,'2014']],[4,5]],
+  ['어머니','말썽꾸러기 골목대장 석이를 키워 내신 분.',[[MOM7,'1978']],[8]],
+  ['장인어른','1938년생 토목 기술자. “남자가 주머니가 두둑해야지!” 2025년 5월 하늘나라로.',[[FIL2,'']],[3,6]],
+  ['장모님','진아의 어머니. 늘 따뜻하게 곁을 지켜 주신 분.',[[MIL,'']],[3,6]],
+  ['큰형님','진아의 큰오빠. “품질관리기사 따면, 사귀어도 좋다!”',[[BRO95,'1995']],[6,17]],
+  ['누렁이·흰둥이','제물포 마당 있는 집의 든든한 식구들.',[['dogs','']],[3,6]],
+ ]],
+ ['친구 · 동아리',[
+  ['선미','국민학교 6학년, 졸업 때까지 짝꿍.',[[SUNMI,'1983']],[1]],
+  ['경환','국민학교 6학년 친구.',[[KH,'1983']],[1]],
+  ['지원','ICGE 1학년, 석이 사부의 첫 번째 제자.',[[JIWON,'1990']],[2]],
+  ['주현','ICGE 1학년, 석이 사부의 두 번째 제자.',[[JUHYUN,'1990']],[2]],
+  ['기욱','ICGE 1학년, 석이 사부의 세 번째 제자.',[[GIWON,'1990']],[2]],
+  ['아랫동네 대장','60계단 아래 동네의 대장. 1 대 1 대결의 상대.',[[RIVAL,'1978']],[8]],
+ ]],
+ ['선생님',[
+  ['6학년 담임 선생님','짝 정하기 경주를 지켜보신 긴 머리 선생님.',[[TEACHER,'1983']],[1]],
+  ['곽소선 선생님','말썽꾸러기 석이를 반장으로 바꿔 놓은 1학년 담임 선생님.',[[KWAK,'1978']],[8]],
+  ['의사 선생님','“뇌 검사, 꼭 받아 보세요.” 석이를 살린 한마디.',[[DOC16,'2018']],[16]],
+ ]],
+ ['회사 사람들',[
+  ['데이터 분석 팀장님','“그럼 직접 해 봐!” 2000년의 꼰대 팀장님.',[[TEAMLEAD,'2000']],[12]],
+  ['정보통신 팀장님','“딸래미 시집보내는 심정으로” HRD로 보내 주신 분.',[[BOSS_G,'2007']],[14]],
+  ['HRD팀 팀장님','2007년 사내공모로 석이를 맞아 준 HRD팀 팀장님.',[[HRDLEAD,'2007']],[14]],
+ ]],
+];
+function renderCast(){
+  const epLinks=e=>{const L=e==='all'?BOOKS.map(b=>b.no):e;return L.filter(n=>BOOKS.some(b=>b.no===n)).sort((a,b)=>a-b).map(n=>{const b=BOOKS.find(x=>x.no===n);return `<a href="#${b.id}" title="${b.title}">${n}화</a>`;}).join('');};
+  $('castList').innerHTML=CAST.map(([g,list],gi)=>`<h3 class="cgroup">${g}</h3><div class="cgrid">${list.map(([n,r,st,e],ci)=>`<div class="ccard" data-g="${gi}" data-c="${ci}"><div class="por">${portrait([st[st.length>3?Math.min(1,st.length-1):0][0]])}</div><h3>${n}</h3><p class="role">${r}</p>${st.length>1?`<div class="stg">${st.map(([,l],si)=>`<button data-s="${si}" aria-pressed="${si===(st.length>3?Math.min(1,st.length-1):0)}">${l}</button>`).join('')}</div>`:''}<div class="eps">${epLinks(e)}</div></div>`).join('')}</div>`).join('');
+  $('castList').querySelectorAll('.stg button').forEach(bt=>bt.onclick=()=>{const c=bt.closest('.ccard'),st=CAST[c.dataset.g][1][c.dataset.c][2][bt.dataset.s];c.querySelector('.por').innerHTML=portrait([st[0]]);c.querySelectorAll('.stg button').forEach(x=>x.setAttribute('aria-pressed',x===bt));});
+}
 function route(){
   const id=location.hash.slice(1),b=BOOKS.find(x=>x.id===id);
+  $('castView').hidden=id!=='cast';
+  if(id==='cast'){AUD.pause();document.querySelector('.wrap').classList.remove('reading');cur=null;$('reader').hidden=true;$('shelfView').hidden=true;renderCast();window.scrollTo(0,0);return;}
   if(b){if(cur!==b){songUser=false;songEnd=false;}document.querySelector('.wrap').classList.add('reading');cur=b;idx=(typeof pendingIdx!=='undefined'&&pendingIdx)||0;pendingIdx=0;$('shelfView').hidden=true;$('reader').hidden=false;$('rTitle').textContent=`${b.no}화 · ${b.title}`;draw();window.scrollTo(0,0);}
   else{AUD.pause();document.querySelector('.wrap').classList.remove('reading');cur=null;$('reader').hidden=true;$('shelfView').hidden=false;if(typeof renderFeature==='function')renderFeature();}
 }
