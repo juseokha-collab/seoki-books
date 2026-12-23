@@ -1463,23 +1463,23 @@ cover16(){let g=outdoor();g+=tree(110,370,.9)+tree(700,360,.8);
   g+=who(SEOK50,{x:400,y:494,s:1.15,face:'det',pose:'whistle'})+cane(400,494,1.15);
   g+=cloudBub(520,170,96,48,T(520,180,'에… 에…!',{s:26}),'c16',440,290)+T(400,112,'참는다!',{s:24,c:'#c94040',f:'Jua,sans-serif',w:400});
   g+=star(300,140,9,'#f29b9b')+star(640,110,8);return g;},
-q1(){let g=clinic({season:'winter'});
+h1(){let g=clinic({season:'winter'});
   g+=who(DOC16,{x:200,y:494,s:1.1,face:'smile',pose:'point'});
   g+=who(SEOK50,{x:540,y:494,s:1.1,face:'open',pose:'stand',flip:true,suit:true,tie:'#3f5f86',shirt:'#4a5260'})+lump(565,400);
   g+=T(600,370,'딱딱 · 콕콕',{s:16,c:'#c94040'});
   g+=bubble(40,60,300,56,'큰 병원에 가 보세요.',200,240,{s:22});
   g+=cloudBub(470,150,80,38,T(470,160,'그런가 보다~',{s:20}),'c16a',520,270);return g;},
-q2(){let g=clinic({season:'spring'});
+h2(){let g=clinic({season:'spring'});
   g+=who(DOC16B,{x:220,y:494,s:1.1,face:'smile',pose:'point'});
   g+=who(SEOK50,{x:520,y:494,s:1.1,face:'smile',pose:'shy',flip:true})+`<g fill="none" stroke="#c9a15a" stroke-width="2" stroke-dasharray="4 4"><ellipse cx="520" cy="360" rx="34" ry="30"/></g>`;
   g+=bubble(30,40,380,82,'',230,240)+T(220,74,'목소리랑 얼굴 붓기가 좀….',{s:21})+T(220,104,'뇌 검사 한번 받아 보세요.',{s:21});
   g+=T(520,170,'네~',{s:24,c:'#5a6470'});return g;},
-q3(){let g=clinic({season:'autumn'});
+h3(){let g=clinic({season:'autumn'});
   g+=who(DOC16B,{x:220,y:494,s:1.1,face:'det',pose:'point'});
   g+=who(SEOK50,{x:520,y:494,s:1.1,face:'shy',pose:'hands',flip:true})+drop(560,320)+drop(575,338,.8);
   g+=bubble(30,40,360,56,'뇌 검사, 받아 보셨어요?',220,240,{s:21});
   g+=bubble(450,150,180,52,'아니요….',520,270,{s:21});return g;},
-q4(){let g=`<rect width="800" height="500" fill="#e9eef2"/><rect y="370" width="800" height="130" fill="#cdd5dc"/>`;
+h4(){let g=`<rect width="800" height="500" fill="#e9eef2"/><rect y="370" width="800" height="130" fill="#cdd5dc"/>`;
   g+=`<rect x="80" y="60" width="320" height="230" rx="8" fill="#2f3440" stroke="rgba(110,84,64,.5)"/><rect x="96" y="76" width="288" height="198" fill="#1c1f29"/>`;
   g+=`<ellipse cx="240" cy="170" rx="92" ry="78" fill="#4a5060"/><ellipse cx="240" cy="170" rx="74" ry="62" fill="#5d6475"/><path d="M240 110 Q236 170 240 228" stroke="#3f4552" stroke-width="3" fill="none"/>`+lump(240,206,9);
   g+=T(240,264,'뇌하수체',{s:16,c:'#f2d58a'});
@@ -1487,34 +1487,34 @@ q4(){let g=`<rect width="800" height="500" fill="#e9eef2"/><rect y="370" width="
   g+=who(SEOK50,{x:650,y:494,s:1.1,face:'open',pose:'stand',flip:true})+drop(690,318)+drop(612,330,.8);
   g+=T(560,90,'뇌하수체 종양',{s:30,c:'#c94040',f:'Jua,sans-serif',w:400});
   g+=T(560,130,'수술하지 않으면 10년을 장담할 수 없어요',{s:17,c:'#5a6470'});return g;},
-q5(){let g=home({view:'apt'});
+h5(){let g=home({view:'apt'});
   g+=`<rect x="200" y="380" width="400" height="16" rx="3" fill="#b98250"/><rect x="220" y="396" width="12" height="70" fill="#9a6a3e"/><rect x="568" y="396" width="12" height="70" fill="#9a6a3e"/>`;
   g+=who(SEOK50,{x:270,y:494,s:1.1,face:'smile',pose:'hands'})+who(JINA19,{x:520,y:494,s:1.05,face:'smile',pose:'point',flip:true});
   g+=bubble(30,60,330,82,'',250,250)+T(195,94,'머리에 조그만 혹이 있어서',{s:20})+T(195,124,'치료가 필요하대.',{s:20});
   g+=bubble(420,160,310,56,'그럼 얼른 치료해야지!',510,262,{s:21});return g;},
-q6(){let g=`<!--dark--><rect width="800" height="500" fill="#2e3048"/><rect y="380" width="800" height="120" fill="#3a3c58"/>`;
+h6(){let g=`<!--dark--><rect width="800" height="500" fill="#2e3048"/><rect y="380" width="800" height="120" fill="#3a3c58"/>`;
   g+=`<circle cx="690" cy="90" r="26" fill="#fff1b3"/><circle cx="680" cy="84" r="26" fill="#2e3048"/>`;
   g+=`<rect x="250" y="380" width="380" height="14" fill="#6a5a4a"/>`+laptop(440,380,1.1,`<rect width="164" height="98" fill="#f7f9fb"/><rect x="8" y="8" width="148" height="14" rx="7" fill="#e4e8ee"/>`+T(82,19,'뇌하수체 종양',{s:9,c:'#5a6470'})+`<rect x="10" y="32" width="110" height="7" fill="#c94040"/><rect x="10" y="48" width="140" height="6" fill="#ccd"/><rect x="10" y="60" width="120" height="6" fill="#ccd"/><rect x="10" y="74" width="96" height="7" fill="#c94040"/>`);
   g+=who(SEOK50,{x:230,y:494,s:1.1,face:'open',pose:'hands'})+drop(270,316)+drop(190,330,.9)+drop(285,350,.7);
   [['실명',560,110],['후유증',470,70],['사망률',380,120],['재수술',600,180]].forEach(([t,x,y],i)=>g+=`<rect x="${x-46}" y="${y-24}" width="92" height="36" rx="18" fill="#fff" opacity=".92"/>`+T(x,y+2,t,{s:20,c:'#c94040'}));
   return g;},
-q7(){let g=outdoor();g+=tree(90,370,.9)+tree(720,360,.85);
+h7(){let g=outdoor();g+=tree(90,370,.9)+tree(720,360,.85);
   g+=`<rect x="250" y="440" width="300" height="40" rx="6" fill="#f3d9a4" stroke="rgba(110,84,64,.4)"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${258+i*48}" y="448" width="24" height="24" fill="#e98b8b" opacity=".5"/>`).join('');
   g+=who(SEOK50,{x:280,y:494,s:1.1,face:'grin',pose:'cheer',shirt:'#f2c94c'})+who(JINA19,{x:420,y:494,s:1.05,face:'happy',pose:'hands'})+who(YS14,{x:540,y:494,s:1,face:'grin',pose:'up',flip:true});
   g+=star(200,150,10)+star(620,130,9,'#f29b9b')+star(410,90,8)+T(400,60,'혹시 모르니까, 지금 더 많이!',{s:24,c:'#5a6470'});return g;},
-q8(){let g=`<!--dark--><rect width="800" height="500" fill="#3c4b56"/><rect y="380" width="800" height="120" fill="#33404a"/>`;
+h8(){let g=`<!--dark--><rect width="800" height="500" fill="#3c4b56"/><rect y="380" width="800" height="120" fill="#33404a"/>`;
   g+=`<ellipse cx="400" cy="60" rx="170" ry="44" fill="#d9e2e6" stroke="#9aa6ac" stroke-width="4"/>`+[-110,-55,0,55,110].map(d=>`<circle cx="${400+d}" cy="62" r="18" fill="#fff8d6"/>`).join('');
   g+=`<path d="M300 100 L230 330 L570 330 L500 100Z" fill="#fff8d6" opacity=".18"/>`;
   g+=`<rect x="220" y="300" width="360" height="40" rx="10" fill="#9fc3cf"/><rect x="240" y="340" width="12" height="70" fill="#7a8a92"/><rect x="548" y="340" width="12" height="70" fill="#7a8a92"/>`;
   g+=lying(SEOK50P,{x:430,y:300,s:.95,face:'shy',blanket:true});
   g+=T(560,250,'Z',{s:26,c:'#fff'})+T(586,226,'Z',{s:20,c:'#fff'})+T(606,206,'z',{s:16,c:'#fff'});
   g+=T(400,460,'2019년 5월 24일',{s:24,c:'#f2d58a',f:'Jua,sans-serif',w:400});return g;},
-q9(){let g=home({view:'apt'});
+h9(){let g=home({view:'apt'});
   g+=who(SEOK50,{x:320,y:494,s:1.15,face:'det',pose:'whistle',shirt:'#9cc3e2'})+cane(320,494,1.15);
   g+=cloudBub(470,150,90,44,T(470,160,'에… 에…!',{s:24}),'c16b',370,280);
   [['재채기 금지',120,90],['힘주기 금지',120,150],['넘어지기 금지',120,210]].forEach(([t,x,y])=>g+=`<rect x="${x-90}" y="${y-26}" width="180" height="40" rx="8" fill="#fff" stroke="#c94040" stroke-width="2.5"/>`+T(x,y+2,t,{s:20,c:'#c94040'}));
   g+=T(470,250,'참을 수 있다!',{s:22,c:'#2f5a46',f:'Jua,sans-serif',w:400});return g;},
-q10(){let g=outdoor();g+=tree(100,370,.95)+tree(710,360,.85);
+h10(){let g=outdoor();g+=tree(100,370,.95)+tree(710,360,.85);
   g+=who(JINA19,{x:280,y:494,s:1.05,face:'happy',pose:'cheer'})+who(SEOK55,{x:400,y:494,s:1.15,face:'grin',pose:'cheer'})+who(YUNSEO20,{x:520,y:494,s:1.05,face:'happy',pose:'cheer'});
   g+=`<rect x="250" y="60" width="300" height="56" rx="10" fill="#fff" stroke="#2f5a46" stroke-width="3"/>`+T(400,96,'5년 경과 관찰, 끝!',{s:26,c:'#2f5a46',f:'Jua,sans-serif',w:400});
   g+=star(200,170,10)+star(610,160,9,'#f29b9b')+star(640,230,7);return g;},
@@ -1573,51 +1573,51 @@ cover17(){let g=room95();
   g+=`<path d="M378 30 l-14 -6 M390 28 l0 -8 M402 30 l14 -6" stroke="#c94040" stroke-width="3" stroke-linecap="round"/>`+wad(390,44,-8,1.1)+T(470,52,'툭!',{s:26,c:'#c94040',f:'Jua,sans-serif',w:400});
   g+=who(JINA95,{x:200,y:440,s:1.3,face:'happy',pose:'up',sit:true})+who(SEOK95,{x:370,y:444,s:1.35,face:'grin',pose:'raise',flip:true,sit:true});
   g+=bill(290,150,20,.8)+bill(470,170,-25,.8);return g;},
-r1(){let g=library();
+k17_1(){let g=library();
   g+=libDesk(220,330,360)+lamp(400,262);
   g+=`<rect x="250" y="312" width="70" height="18" fill="#5a7d9a"/><rect x="480" y="312" width="70" height="18" fill="#c26a7a"/>`+T(285,326,'품질관리',{s:11,c:'#fff'});
   g+=who(SEOK95,{x:300,y:494,s:1.05,face:'det',pose:'hands'})+who(JINA95,{x:510,y:494,s:1,face:'smile',pose:'hands',flip:true});
   g+=T(400,30,'1995년, 산업공학과 3학년',{s:22,c:'#8a5a33'});return g;},
-r2(){let g=court();
+k17_2(){let g=court();
   g+=who(Object.assign({},BRO95,{shirt:'#c94a4a',glasses:false}),{x:470,y:494,s:1.12,face:'grin',pose:'raise'})+bball(500,300,16);
   g+=who(Object.assign({},SEOK95,{shirt:'#ffffff'}),{x:270,y:494,s:1.05,face:'happy',pose:'run'})+drop(300,320,.8);
   g+=T(240,200,'형님, 나이스 슛!',{s:22,c:'#3a3f4d'});return g;},
-r3(){let g=library();
+k17_3(){let g=library();
   g+=libDesk(220,330,360)+`<rect x="440" y="290" width="80" height="40" fill="#4a3a30"/>`+T(480,316,'법전',{s:14,c:'#f2d58a'});
   g+=who(BRO95,{x:470,y:494,s:1.1,face:'wink',pose:'point',flip:true});
   g+=who(SEOK95,{x:250,y:494,s:1.05,face:'open',pose:'stand'})+who(JINA95,{x:130,y:494,s:1,face:'shy',pose:'shy'});
   g+=bubble(330,60,420,82,'',470,230)+T(540,94,'품질관리기사 따면,',{s:23})+T(540,124,'사귀어도 좋다!',{s:23});
   g+=`<rect x="580" y="152" width="170" height="30" rx="15" fill="#fff" opacity=".92"/>`+T(665,173,'(농담 반 진담 반)',{s:16,c:'#8a7a6a'});return g;},
-r4(){let g=`<rect width="800" height="500" fill="#eae6de"/><rect y="380" width="800" height="120" fill="#c9c2b4"/>`;
+k17_4(){let g=`<rect width="800" height="500" fill="#eae6de"/><rect y="380" width="800" height="120" fill="#c9c2b4"/>`;
   g+=`<rect x="250" y="40" width="300" height="230" fill="#fff" stroke="#8a6a4a" stroke-width="5"/>`+T(400,78,'1차 시험 합격자',{s:22,c:'#3a3f4d',f:'Jua,sans-serif',w:400});
   ['1024','1031','1047','1052','1066','1078'].forEach((n,i)=>g+=T(330+(i%2)*140,120+Math.floor(i/2)*44,n,{s:22,c:'#3a3f4d'})+`<circle cx="${330+(i%2)*140}" cy="${113+Math.floor(i/2)*44}" r="24" fill="none" stroke="#c94040" stroke-width="2" opacity="${i<4?1:0}"/>`);
   FR95.forEach((b,i)=>g+=who(b,{x:520+i*95,y:494,s:.95,face:'happy',pose:i==1?'cheer':'hands',flip:true}));
   g+=who(SEOK95,{x:200,y:494,s:1.05,face:'sad',pose:'sad'})+tear(186,348)+tear(214,350);
   g+=T(140,200,'내 번호가… 없다',{s:22,c:'#5a6470'});return g;},
-r5(){let g=`<!--dark--><rect width="800" height="500" fill="#34385a"/><rect y="380" width="800" height="120" fill="#4a4a62"/>`;
+k17_5(){let g=`<!--dark--><rect width="800" height="500" fill="#34385a"/><rect y="380" width="800" height="120" fill="#4a4a62"/>`;
   g+=`<circle cx="680" cy="90" r="26" fill="#fff1b3"/><circle cx="670" cy="84" r="26" fill="#34385a"/>`;
   g+=libDesk(220,330,360)+lamp(400,262);
   [[250,312,'#5a7d9a'],[250,294,'#c98a3a'],[250,276,'#7d8a52'],[500,312,'#c26a7a']].forEach(([x,y,c])=>g+=`<rect x="${x}" y="${y}" width="60" height="18" fill="${c}"/>`);
   g+=who(SEOK95,{x:400,y:494,s:1.05,face:'det',pose:'hands'});
   g+=T(400,140,'포기할 수 없어. 다시!',{s:26,c:'#f2d58a',f:'Jua,sans-serif',w:400});return g;},
-r6(){let g=outdoor();g+=tree(100,370,.9);
+k17_6(){let g=outdoor();g+=tree(100,370,.9);
   g+=letterCard(250,40,300,190,'석이',true);
   g+=who(SEOK95,{x:320,y:494,s:1.1,face:'grin',pose:'cheer'})+star(240,300,10)+star(420,280,9,'#f29b9b');
   FR95.forEach((b,i)=>g+=who(b,{x:560+i*80,y:494,s:.9,face:'sad',pose:'sad',flip:true}));
   g+=T(640,300,'2차에서… 우리만?',{s:18,c:'#5a6470'})+T(400,260,'1차, 2차 단번에 합격!',{s:20,c:'#c94040',f:'Jua,sans-serif',w:400});return g;},
-r7(){let g=factory()+ksMark(470,80,30);
+k17_7(){let g=factory()+ksMark(470,80,30);
   g+=`<rect x="120" y="330" width="230" height="12" fill="#a8743c"/><rect x="130" y="342" width="10" height="60" fill="#8a5a33"/><rect x="330" y="342" width="10" height="60" fill="#8a5a33"/>`;
   g+=`<rect x="150" y="306" width="60" height="24" fill="#fff" stroke="#ccd"/><rect x="220" y="300" width="60" height="30" fill="#fff" stroke="#ccd"/>`+T(250,320,'시행보고서',{s:10,c:'#3a3f4d'});
   g+=who(Object.assign({},SEOK95,{shirt:'#8fa3b8'}),{x:300,y:494,s:1.05,face:'det',pose:'hands'});
   g+=T(220,90,'남동공단 유리공장',{s:24,c:'#3a3f4d',f:'Jua,sans-serif',w:400})+T(220,124,'일주일에 한 번 출근!',{s:18,c:'#5a6470'});return g;},
-r8(){let g=`<rect width="800" height="500" fill="url(#skyP)"/><rect width="800" height="500" fill="#f6c58a" opacity=".35"/><rect y="390" width="800" height="110" fill="#c9c2b4"/><circle cx="660" cy="130" r="40" fill="#f6a96a" opacity=".8"/>`;
+k17_8(){let g=`<rect width="800" height="500" fill="url(#skyP)"/><rect width="800" height="500" fill="#f6c58a" opacity=".35"/><rect y="390" width="800" height="110" fill="#c9c2b4"/><circle cx="660" cy="130" r="40" fill="#f6a96a" opacity=".8"/>`;
   g+=who(SEOK95,{x:380,y:494,s:1.15,face:'grin',pose:'raise'})+envelope(345,280,1.1,'월급 두 달 치');
   g+=T(400,90,'월 60만 원!',{s:34,c:'#c94040',f:'Jua,sans-serif',w:400})+T(400,130,'과외보다 짭짤하다~',{s:20,c:'#5a6470'})+star(250,160,9)+star(560,170,8,'#f29b9b');return g;},
-r9(){let g=room95();
+k17_9(){let g=room95();
   g+=who(JINA95,{x:200,y:440,s:1.3,face:'smile',pose:'hands',sit:true});
   g+=who(SEOK95,{x:370,y:444,s:1.35,face:'grin',pose:'raise',flip:true,sit:true})+wad(420,140,10,1);
   g+=bubble(470,20,300,52,'던져서 받으면 다 가져!',440,150,{s:21})+envelope(450,362,.7,'월급');return g;},
-r10(){let g=room95();
+k17_10(){let g=room95();
   g+=wad(214,120,6,1.05)+`<path d="M214 70 l0 -26 M194 76 l-10 -20 M234 76 l10 -20" stroke="#8a7a6a" stroke-width="2.5" stroke-linecap="round"/>`+bill(120,150,30,.7)+bill(300,170,-20,.7);
   g+=who(JINA95,{x:200,y:440,s:1.3,face:'happy',pose:'up',sit:true})+who(SEOK95,{x:370,y:444,s:1.35,face:'grin',pose:'hands',flip:true,sit:true});
   g+=cloudBub(660,110,120,64,`<rect x="540" y="46" width="240" height="130" fill="#eef4f8"/>`+[0,1,2,3,4,5,6,7].map(i=>bill(570+(i*37)%180,70+(i*23)%80,i*35,.55)).join('')+T(660,166,'(상상)',{s:14,c:'#8a7a6a'}),'c17',520,170);
@@ -1864,31 +1864,31 @@ const BOOKS=[
  },/*/EP*/
  /*EP:ep16*/{id:'ep16',cover:'cover16',era:'life',no:16,year:'2018–2019',title:'재채기도 참을 수 있더라',song:{t:'다시, 봄',f:'song_ep16.mp3',inst:1},sub:'2019년 5월 24일, 뇌하수체 종양 수술과<br class="m"> 두 달의 절대 안정',
   pages:[
-   {s:'q1',t:['2018년 1월, 신입사원 과정을 마친 석이는 왼쪽 팔에서 딱딱한 멍울을 느꼈어요.','몸에 원래 있던 양성종들은 말랑하고 아프지 않았는데,<br class="m"> 이번 건 만지면 콕콕 아팠지요.','유행하던 독감도 볼 겸 용인 근처 병원에 갔더니 의사 선생님이 말했어요.<br class="w"> <span class="say">“큰 병원에 가 보세요.”</span>','석이는 ‘그런가 보다’ 하고 넘어갔어요.']},
-   {s:'q2',t:['봄이 되어,<br class="m"> 2017년 목디스크 수술 뒤로 6개월마다 받던 정기 검진 날.','팔을 보여 드렸더니,<br class="m"> 선생님은 석이의 목소리와 얼굴 붓기를 유심히 보셨어요.','<span class="say">“뇌 검사를 한번 받아 보세요.”</span>','이번에도 석이는 대수롭지 않게 넘어갔지요.']},
-   {s:'q3',t:['그리고 6개월 뒤, 다시 찾은 병원.','<span class="say">“뇌 검사, 받아 보셨어요?”</span> <span class="say">“아니요….”</span>','<span class="say">“아무 일 없으면 다행이고, 혹시 문제가 있으면 조기 발견이니까요.<br>꼭 받아 보세요.”</span>','선생님은 한 번 더, 진심으로 말해 주셨어요.']},
-   {s:'q4',t:['그렇게 연세대 세브란스 병원에서 검사를 받았어요.','결과는 <b>뇌하수체 종양</b>.','수술하지 않으면 10년을 넘기기 어렵다는,<br>무시무시한 진단이었어요.']},
-   {s:'q5',t:['‘집에는 어떻게 알리지? 진아가 엄청 놀랄 텐데….’','내 걱정만으로도 모자란 판에, 가족 걱정까지.','석이는 최대한 덤덤하게 말했어요.<br class="m"> <span class="say">“머리에 조그만 혹이 있어서 치료가 필요하대.”</span>','몸에 있던 양성종처럼 생각한 진아는 말했지요.<br class="m"> <span class="say">“그럼 얼른 치료해야지!”</span>']},
-   {s:'q6',t:['머리에 생긴 종양은 양성이든 악성이든<br class="m"> 커지면 아주 위험하대요.','게다가 뇌하수체는 시신경 바로 옆이라,<br>갑자기 앞이 안 보여서야 병원을 찾는 경우도 많다나요.','인터넷에는 후유증, 사망률… 무서운 말들이 가득.<br>석이는 얼마나 쫄았는지 몰라요.']},
-   {s:'q7',t:['‘어쩌면 이렇게 죽을 수도 있겠구나.’','겪어 보지 않은 사람은 절대 모를 공포 속에서,<br class="m"> 오만 가지 생각이 들었어요.','그래서 수술 전, 혹시나 하는 마음에<br>가족들과 즐거운 시간을 잔뜩 만들었지요.<br class="m"> 호들갑 떨면서요. ^^']},
-   {s:'q8',t:['2019년 5월 24일. 전신 마취가 되고,<br>영화에서나 보던 수술실 조명이 살짝 보이더니 스르르 잠이 들었어요.','눈을 떠 보니 <span class="say">“수술은 아주 잘 되었습니다.”</span>','하지만 5년은 지켜봐야 하고,<br class="m"> 최소 두 달은 뇌막이 아물지 않았으니 절대 안정!','얼굴에 힘이 들어가 뇌막이 터지면, 뇌수막염으로 다시 수술해야 한다는 무시무시한 경고까지.']},
-   {s:'q9',t:['재채기 절대 금지. 화장실에서 힘주기 금지.<br>넘어지면 안 되니 지팡이까지.','그때 석이는 알았어요.','사람은 마음먹으면 재채기를 참을 수 있다는 것,<br>그리고 똥꼬에 힘 하나 안 주고도 응가를 할 수 있다는 놀라운 사실을요!']},
-   {s:'q10',t:['어느새 5년이 훌쩍 지나, 이제는 마음을 놓아도 된대요.','죽을 수도 있다는 공포를 지나고 나니,<br>이보다 더 어려운 일은 없을 거라는 단단한 확신도 생겼어요.','<span class="say">“우리, 앞으로 더 잘 살자.<br>아프지 말고.”</span>']},
+   {s:'h1',t:['2018년 1월, 신입사원 과정을 마친 석이는 왼쪽 팔에서 딱딱한 멍울을 느꼈어요.','몸에 원래 있던 양성종들은 말랑하고 아프지 않았는데,<br class="m"> 이번 건 만지면 콕콕 아팠지요.','유행하던 독감도 볼 겸 용인 근처 병원에 갔더니 의사 선생님이 말했어요.<br class="w"> <span class="say">“큰 병원에 가 보세요.”</span>','석이는 ‘그런가 보다’ 하고 넘어갔어요.']},
+   {s:'h2',t:['봄이 되어,<br class="m"> 2017년 목디스크 수술 뒤로 6개월마다 받던 정기 검진 날.','팔을 보여 드렸더니,<br class="m"> 선생님은 석이의 목소리와 얼굴 붓기를 유심히 보셨어요.','<span class="say">“뇌 검사를 한번 받아 보세요.”</span>','이번에도 석이는 대수롭지 않게 넘어갔지요.']},
+   {s:'h3',t:['그리고 6개월 뒤, 다시 찾은 병원.','<span class="say">“뇌 검사, 받아 보셨어요?”</span> <span class="say">“아니요….”</span>','<span class="say">“아무 일 없으면 다행이고, 혹시 문제가 있으면 조기 발견이니까요.<br>꼭 받아 보세요.”</span>','선생님은 한 번 더, 진심으로 말해 주셨어요.']},
+   {s:'h4',t:['그렇게 연세대 세브란스 병원에서 검사를 받았어요.','결과는 <b>뇌하수체 종양</b>.','수술하지 않으면 10년을 넘기기 어렵다는,<br>무시무시한 진단이었어요.']},
+   {s:'h5',t:['‘집에는 어떻게 알리지? 진아가 엄청 놀랄 텐데….’','내 걱정만으로도 모자란 판에, 가족 걱정까지.','석이는 최대한 덤덤하게 말했어요.<br class="m"> <span class="say">“머리에 조그만 혹이 있어서 치료가 필요하대.”</span>','몸에 있던 양성종처럼 생각한 진아는 말했지요.<br class="m"> <span class="say">“그럼 얼른 치료해야지!”</span>']},
+   {s:'h6',t:['머리에 생긴 종양은 양성이든 악성이든<br class="m"> 커지면 아주 위험하대요.','게다가 뇌하수체는 시신경 바로 옆이라,<br>갑자기 앞이 안 보여서야 병원을 찾는 경우도 많다나요.','인터넷에는 후유증, 사망률… 무서운 말들이 가득.<br>석이는 얼마나 쫄았는지 몰라요.']},
+   {s:'h7',t:['‘어쩌면 이렇게 죽을 수도 있겠구나.’','겪어 보지 않은 사람은 절대 모를 공포 속에서,<br class="m"> 오만 가지 생각이 들었어요.','그래서 수술 전, 혹시나 하는 마음에<br>가족들과 즐거운 시간을 잔뜩 만들었지요.<br class="m"> 호들갑 떨면서요. ^^']},
+   {s:'h8',t:['2019년 5월 24일. 전신 마취가 되고,<br>영화에서나 보던 수술실 조명이 살짝 보이더니 스르르 잠이 들었어요.','눈을 떠 보니 <span class="say">“수술은 아주 잘 되었습니다.”</span>','하지만 5년은 지켜봐야 하고,<br class="m"> 최소 두 달은 뇌막이 아물지 않았으니 절대 안정!','얼굴에 힘이 들어가 뇌막이 터지면, 뇌수막염으로 다시 수술해야 한다는 무시무시한 경고까지.']},
+   {s:'h9',t:['재채기 절대 금지. 화장실에서 힘주기 금지.<br>넘어지면 안 되니 지팡이까지.','그때 석이는 알았어요.','사람은 마음먹으면 재채기를 참을 수 있다는 것,<br>그리고 똥꼬에 힘 하나 안 주고도 응가를 할 수 있다는 놀라운 사실을요!']},
+   {s:'h10',t:['어느새 5년이 훌쩍 지나, 이제는 마음을 놓아도 된대요.','죽을 수도 있다는 공포를 지나고 나니,<br>이보다 더 어려운 일은 없을 거라는 단단한 확신도 생겼어요.','<span class="say">“우리, 앞으로 더 잘 살자.<br>아프지 말고.”</span>']},
   ],
   end:{h:'그때의 석이에게',p:'무서웠지? 그래도 끝까지 잘 견뎌 냈어.<br>재채기도 참아 낸 너니까,<br class="m"> 앞으로 뭐든 할 수 있어.<br>우리, 아프지 말고 더 잘 살자.'}
  },/*/EP*/
  /*EP:ep17*/{id:'ep17',cover:'cover17',era:'univ',no:17,year:'1995',title:'던져서 받으면 다 가져!',song:{t:'천장에 툭!',f:'song_ep17.mp3',inst:1},sub:'1995년, 품질관리기사 1급과 두 달 치 월급',
   pages:[
-   {s:'r1',t:['1995년, 산업공학과 3학년 석이.','과 친구들이 너도나도 품질관리기사 1급 시험에 도전했어요.','석이도 진아와 함께 도서관에 다니며 열심히 공부했지요.']},
-   {s:'r2',t:['그 도서관에는 사법고시에 마지막으로 도전하던 진아의 큰오빠도 있었어요.','농구를 좋아하는 형님과 함께 땀 흘리며 농구도 하고,','석이는 어떻게든 잘 보이려고 애썼지요.']},
-   {s:'r3',t:['어느 날, 큰형님이 농담 반 진담 반으로 말했어요.','<span class="say">“품질관리기사 따면, 사귀어도 좋다!”</span>','석이의 눈이 반짝 빛났어요.']},
-   {s:'r4',t:['정말 열심히 했는데….','함께 공부한 친구들은 1차 시험에 다 붙고,<br>석이만 뚝 떨어지고 말았어요.','그때 상심이 얼마나 컸는지 몰라요.']},
-   {s:'r5',t:['하지만 포기할 수 없었어요.','석이는 다시 책을 펴고, 전보다 더 열심히 공부했어요.']},
-   {s:'r6',t:['그리고 마침내 1차 합격!<br>연달아 2차까지 단번에 합격!','과에서 제일 먼저 자격증을 딴 사람은 바로 석이였어요.','먼저 1차에 붙었던 친구들은요? 2차에서 모두 떨어졌답니다. ^^']},
-   {s:'r7',t:['남동공단의 한 유리공장은 KS 인증을 받으려면 품질관리기사가 필요했어요.','석이는 일주일에 한 번 출근해서<br>규격에 필요한 서류와 품질관리 시행보고서를 쓰며 KS 획득을 도왔지요.']},
-   {s:'r8',t:['한 달에 너덧 번 나가고 받는 돈이 월 60만 원!','과외보다도 짭짤한 수입이었어요.','그렇게 두 달 치 월급을 받아 들고, 석이는 신이 나서 집으로 향했어요.']},
-   {s:'r9',t:['선생님이 된 진아가 퇴근길에 석이의 자취방에 들러 쉬고 있었어요.','침대 하나, 책상 하나가 겨우 들어가는 작은 방.','석이는 봉투에서 만 원짜리를 몽땅 꺼내 들고 외쳤어요.<br><span class="say">“던져서 받으면 다 가져!”</span>']},
-   {s:'r10',t:['휙! 천장에 부딪혀 눈꽃처럼 흩어질 줄 알았던 돈다발은….','툭! 다발째 그대로 떨어졌어요.<br>몇 장 빼고는 진아가 다 받았지요. ㅋㅋ','다시 해야 한다고 우기고, 웃고 떠들고.<br>정말 재밌고 행복한 시간이었어요.']},
+   {s:'k17_1',t:['1995년, 산업공학과 3학년 석이.','과 친구들이 너도나도 품질관리기사 1급 시험에 도전했어요.','석이도 진아와 함께 도서관에 다니며 열심히 공부했지요.']},
+   {s:'k17_2',t:['그 도서관에는 사법고시에 마지막으로 도전하던 진아의 큰오빠도 있었어요.','농구를 좋아하는 형님과 함께 땀 흘리며 농구도 하고,','석이는 어떻게든 잘 보이려고 애썼지요.']},
+   {s:'k17_3',t:['어느 날, 큰형님이 농담 반 진담 반으로 말했어요.','<span class="say">“품질관리기사 따면, 사귀어도 좋다!”</span>','석이의 눈이 반짝 빛났어요.']},
+   {s:'k17_4',t:['정말 열심히 했는데….','함께 공부한 친구들은 1차 시험에 다 붙고,<br>석이만 뚝 떨어지고 말았어요.','그때 상심이 얼마나 컸는지 몰라요.']},
+   {s:'k17_5',t:['하지만 포기할 수 없었어요.','석이는 다시 책을 펴고, 전보다 더 열심히 공부했어요.']},
+   {s:'k17_6',t:['그리고 마침내 1차 합격!<br>연달아 2차까지 단번에 합격!','과에서 제일 먼저 자격증을 딴 사람은 바로 석이였어요.','먼저 1차에 붙었던 친구들은요? 2차에서 모두 떨어졌답니다. ^^']},
+   {s:'k17_7',t:['남동공단의 한 유리공장은 KS 인증을 받으려면 품질관리기사가 필요했어요.','석이는 일주일에 한 번 출근해서<br>규격에 필요한 서류와 품질관리 시행보고서를 쓰며 KS 획득을 도왔지요.']},
+   {s:'k17_8',t:['한 달에 너덧 번 나가고 받는 돈이 월 60만 원!','과외보다도 짭짤한 수입이었어요.','그렇게 두 달 치 월급을 받아 들고, 석이는 신이 나서 집으로 향했어요.']},
+   {s:'k17_9',t:['선생님이 된 진아가 퇴근길에 석이의 자취방에 들러 쉬고 있었어요.','침대 하나, 책상 하나가 겨우 들어가는 작은 방.','석이는 봉투에서 만 원짜리를 몽땅 꺼내 들고 외쳤어요.<br><span class="say">“던져서 받으면 다 가져!”</span>']},
+   {s:'k17_10',t:['휙! 천장에 부딪혀 눈꽃처럼 흩어질 줄 알았던 돈다발은….','툭! 다발째 그대로 떨어졌어요.<br>몇 장 빼고는 진아가 다 받았지요. ㅋㅋ','다시 해야 한다고 우기고, 웃고 떠들고.<br>정말 재밌고 행복한 시간이었어요.']},
   ],
   end:{h:'그때의 석이에게',p:'혼자 떨어졌던 날에도 다시 책을 폈던 너.<br>그 덕분에 받은 첫 월급은,<br>천장에서 툭 떨어진 돈다발처럼 묵직한 행복이었지.'}
  },/*/EP*/
