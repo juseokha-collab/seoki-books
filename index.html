@@ -52,7 +52,22 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
 .pill[aria-pressed="true"]{background:var(--gold);color:#fff}
 .castLink{display:inline-block;vertical-align:middle;margin-left:12px;letter-spacing:0;font-family:var(--f-hand);font-size:.95rem;line-height:1.2;color:var(--accent);text-decoration:none;padding:3px 11px;border:1.5px solid var(--accent);border-radius:999px;white-space:nowrap}
 .castLink:hover{background:var(--accent);color:#fff}
-#castView{padding:12px clamp(16px,3vw,32px) 40px;max-width:1200px;margin:0 auto}
+#castView,#chronView{padding:12px clamp(16px,3vw,32px) 40px;max-width:1200px;margin:0 auto}
+.castLink+.castLink{margin-left:6px}
+.chron{list-style:none;margin:8px 0 0;padding:0;position:relative;max-width:860px}
+.chron::before{content:"";position:absolute;left:118px;top:10px;bottom:10px;width:3px;background:var(--line);border-radius:3px}
+.chron li{display:grid;grid-template-columns:104px 120px 1fr;gap:16px;align-items:center;padding:10px 0;position:relative}
+.chron li::before{content:"";position:absolute;left:113px;top:50%;width:13px;height:13px;margin-top:-7px;border-radius:50%;background:var(--paper);border:3px solid var(--gold)}
+.chron .cy{font-family:var(--f-display);font-size:1.15rem;color:var(--gold);text-align:right;white-space:nowrap;padding-right:22px}
+.chron .cth{display:block;aspect-ratio:8/5;border-radius:8px;overflow:hidden;background:var(--paper);box-shadow:0 2px 8px var(--shadow);margin-left:22px}
+.chron .cth svg{width:100%;height:100%;display:block}
+.chron .ct a{font-family:var(--f-display);font-size:1.15rem;color:var(--fg);text-decoration:none}
+.chron .ct a:hover{color:var(--accent)}
+.chron .ct p{margin:2px 0 0;font-family:var(--f-body);font-size:.92rem;color:var(--muted);line-height:1.5}
+.chron .ct small{font-family:var(--f-hand);color:var(--accent);font-size:.9rem}
+.chron li.eh{display:block;padding:0}.chron li.eh::before{display:none}
+.chron .ce{font-family:var(--f-display);color:var(--muted);font-size:.95rem;padding:14px 0 2px 140px;display:block}
+@media (max-width:640px){.chron::before{left:62px}.chron li{grid-template-columns:52px 84px 1fr;gap:10px}.chron li::before{left:57px}.chron .cy{font-size:.92rem;padding-right:14px;white-space:normal;line-height:1.2}.chron .cth{margin-left:14px}.chron .ct a{font-size:1rem}.chron .ct p{font-size:.82rem}.chron .ce{padding-left:78px}}
 .cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
 .cbar h2{font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0;color:var(--fg)}
 .cbar .back{text-decoration:none}
@@ -211,7 +226,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
 <div class="wrap">
   <section id="shelfView" class="home">
     <div class="hbar">
-      <div class="logo">석이의 <span>그림책장</span><a class="castLink" href="#cast">등장인물</a></div>
+      <div class="logo">석이의 <span>그림책장</span><a class="castLink" href="#cast">등장인물</a><a class="castLink" href="#chron">연대기</a></div>
       <div class="pills" id="pills" role="group" aria-label="시절별 보기"></div>
       <div class="count" id="count"></div>
     </div>
@@ -243,6 +258,12 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
     <div class="cbar"><a class="back" href="#">← 책장으로</a><h2>등장인물</h2><span></span></div>
     <p class="cintro">석이의 그림책에 나오는 사람들이에요. 시절 버튼을 누르면 그때 모습으로 바뀌고, 아래 화 번호를 누르면 그 이야기로 가요.</p>
     <div id="castList"></div>
+  </section>
+
+  <section id="chronView" hidden>
+    <div class="cbar"><a class="back" href="#">← 책장으로</a><h2>연대기</h2><span></span></div>
+    <p class="cintro">그림책에 담긴 이야기를 일어난 순서대로 놓았어요. 제목을 누르면 그 이야기로 가요.</p>
+    <ol class="chron" id="chronList"></ol>
   </section>
 
   <section id="reader" hidden>
@@ -1989,6 +2010,16 @@ const CAST=[
   ['HRD팀 팀장님','2007년 사내공모로 석이를 맞아 준 HRD팀 팀장님.',[[HRDLEAD,'2007']],[14]],
  ]],
 ];
+const CHRONY={ep03:'1996–2005',ep11:'1993',ep04:'1941–2005',ep06:'1938–2025'};
+const CHRONS={ep03:1996,ep11:1993,ep04:2005,ep06:2025};
+function renderChron(){
+  const L=[...BOOKS].sort((a,b)=>((CHRONS[a.id]||yOf(a))-(CHRONS[b.id]||yOf(b)))||(a.no-b.no));
+  let lastEra='';
+  $('chronList').innerHTML=L.map(b=>{const y=CHRONS[b.id]||yOf(b);const eraLbl=y<1990?'어린 시절':y<1996?'대학 시절':y<2014?'일과 가정':'고비를 넘어, 요즘';
+    const hd=eraLbl!==lastEra?`<li class="eh" aria-hidden="true"><span class="ce">${eraLbl}</span></li>`:'';lastEra=eraLbl;
+    const sub=String(b.sub).replace(/<br[^>]*>/g,' ');
+    return hd+`<li><div class="cy">${CHRONY[b.id]||b.year}</div><a class="cth" href="#${b.id}" aria-hidden="true" tabindex="-1">${svg(SCENES[b.cover](),b.title).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</a><div class="ct"><a href="#${b.id}">${b.title}</a><p>${sub}</p><small>${b.no}화</small></div></li>`;}).join('');
+}
 function renderCast(){
   const epLinks=e=>{const L=e==='all'?BOOKS.map(b=>b.no):e;return L.filter(n=>BOOKS.some(b=>b.no===n)).sort((a,b)=>a-b).map(n=>{const b=BOOKS.find(x=>x.no===n);return `<a href="#${b.id}" title="${b.title}">${n}화</a>`;}).join('');};
   $('castList').innerHTML=CAST.map(([g,list],gi)=>`<h3 class="cgroup">${g}</h3><div class="cgrid">${list.map(([n,r,st,e],ci)=>`<div class="ccard" data-g="${gi}" data-c="${ci}"><div class="por">${portrait([st[st.length>3?Math.min(1,st.length-1):0][0]])}</div><h3>${n}</h3><p class="role">${r}</p>${st.length>1?`<div class="stg">${st.map(([,l],si)=>`<button data-s="${si}" aria-pressed="${si===(st.length>3?Math.min(1,st.length-1):0)}">${l}</button>`).join('')}</div>`:''}<div class="eps">${epLinks(e)}</div></div>`).join('')}</div>`).join('');
@@ -1996,7 +2027,8 @@ function renderCast(){
 }
 function route(){
   const id=location.hash.slice(1),b=BOOKS.find(x=>x.id===id);
-  $('castView').hidden=id!=='cast';
+  $('castView').hidden=id!=='cast';$('chronView').hidden=id!=='chron';
+  if(id==='chron'){AUD.pause();document.querySelector('.wrap').classList.remove('reading');cur=null;$('reader').hidden=true;$('shelfView').hidden=true;renderChron();window.scrollTo(0,0);return;}
   if(id==='cast'){AUD.pause();document.querySelector('.wrap').classList.remove('reading');cur=null;$('reader').hidden=true;$('shelfView').hidden=true;renderCast();window.scrollTo(0,0);return;}
   if(b){if(cur!==b){songUser=false;songEnd=false;}document.querySelector('.wrap').classList.add('reading');cur=b;idx=(typeof pendingIdx!=='undefined'&&pendingIdx)||0;pendingIdx=0;$('shelfView').hidden=true;$('reader').hidden=false;$('rTitle').textContent=`${b.no}화 · ${b.title}`;draw();window.scrollTo(0,0);}
   else{AUD.pause();document.querySelector('.wrap').classList.remove('reading');cur=null;$('reader').hidden=true;$('shelfView').hidden=false;if(typeof renderFeature==='function')renderFeature();}
