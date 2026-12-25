@@ -2041,7 +2041,7 @@ let autoOn=(()=>{try{return localStorage.getItem('seokAuto')!=='0';}catch(e){ret
 function autoUI(){const b=$('autoBtn');b.textContent=autoOn?'자동':'수동';b.setAttribute('aria-pressed',autoOn);b.title=autoOn?'자동으로 넘기는 중 (누르면 수동)':'수동으로 넘겨요 (누르면 자동)';}
 function autoSched(){clearTimeout(autoT);const bar=$('abarI');bar.style.transition='none';bar.style.width='0';
   if(!autoOn||!cur||$('reader').hidden)return;const s=seq(cur),it=s[idx];if(idx>=s.length-1)return;
-  let ms=6000;if(it.type==='page'){const n=it.p.t.join('').replace(/<[^>]+>/g,'').length;ms=Math.min(18000,Math.max(8000,4000+n*110));}
+  let ms=6000;if(it.type==='page'){const n=it.p.t.join('').replace(/<[^>]+>/g,'').length;ms=Math.min(18000,Math.max(8000,4000+n*110));}ms=Math.round(ms*2/3);
   void bar.offsetWidth;bar.style.transition=`width ${ms}ms linear`;bar.style.width='100%';
   autoT=setTimeout(()=>{if(!cur||$('reader').hidden)return;if(document.hidden||document.querySelector('.cmtOv:not([hidden])')){autoSched();return;}$('next').click();},ms);}
 $('autoBtn').onclick=()=>{autoOn=!autoOn;try{localStorage.setItem('seokAuto',autoOn?'1':'0');}catch(e){}autoUI();autoSched();};
