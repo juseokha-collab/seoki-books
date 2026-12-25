@@ -193,6 +193,8 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
 
 .back{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:1.2rem;color:var(--accent);padding:4px 2px}
 .back:focus-visible,.nav button:focus-visible,.dots button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.autoBtn{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:.85rem;line-height:1;padding:5px 9px;border-radius:999px;margin-right:8px;flex:none;background:var(--chip);color:var(--muted);white-space:nowrap}.autoBtn[aria-pressed="true"]{background:var(--gold);color:#fff}.autoBtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.abar{flex:0 0 auto;height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 4px}.abar i{display:block;height:100%;width:0;background:var(--gold)}
 .mus{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;background:#2f5a46;color:#fff;display:inline-grid;place-items:center;font-size:.8rem;line-height:1;margin-right:8px;vertical-align:middle;flex:none}.mus[hidden]{display:none}.mus.off{background:#c9c1b6}
 .rtitle{font-family:var(--f-display);font-size:1.15rem}
 .page{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--paper);color:#2c2724;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.14);overflow:hidden}
@@ -269,8 +271,9 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
   <section id="reader" hidden>
     <div class="rbar">
       <button class="back" id="backBtn">← 책장으로</button>
-      <span class="rt" style="display:inline-flex;align-items:center;min-width:0"><button class="mus" id="musBtn" type="button" hidden aria-label="음악 멈춤/계속"></button><span class="rtitle" id="rTitle"></span></span><span class="pcount" id="pcount"></span>
+      <span class="rt" style="display:inline-flex;align-items:center;min-width:0"><button class="mus" id="musBtn" type="button" hidden aria-label="음악 멈춤/계속"></button><button class="autoBtn" id="autoBtn" type="button" aria-pressed="true">자동</button><span class="rtitle" id="rTitle"></span></span><span class="pcount" id="pcount"></span>
     </div>
+    <div class="abar" aria-hidden="true"><i id="abarI"></i></div>
     <div class="page" id="page"></div>
     <div class="nav">
       <button id="prev">이전</button>
@@ -1978,6 +1981,7 @@ function draw(){
   $('prev').disabled=idx===0;$('next').disabled=idx===s.length-1;
   $('dots').innerHTML=s.map((_,i)=>`<button aria-label="${i===0?'표지':i===s.length-1?'끝':i+'장'}" aria-current="${i===idx}" data-i="${i}"></button>`).join('');
   $('dots').querySelectorAll('button').forEach(b=>b.onclick=()=>{idx=+b.dataset.i;draw();});
+  if(typeof autoSched==='function')autoSched();
 }
 const CAST=[
  ['가족',[
@@ -2033,6 +2037,16 @@ function route(){
   if(b){if(cur!==b){songUser=false;songEnd=false;}document.querySelector('.wrap').classList.add('reading');cur=b;idx=(typeof pendingIdx!=='undefined'&&pendingIdx)||0;pendingIdx=0;$('shelfView').hidden=true;$('reader').hidden=false;$('rTitle').textContent=`${b.no}화 · ${b.title}`;draw();window.scrollTo(0,0);}
   else{AUD.pause();document.querySelector('.wrap').classList.remove('reading');cur=null;$('reader').hidden=true;$('shelfView').hidden=false;if(typeof renderFeature==='function')renderFeature();}
 }
+let autoOn=(()=>{try{return localStorage.getItem('seokAuto')!=='0';}catch(e){return true;}})(),autoT=null;
+function autoUI(){const b=$('autoBtn');b.textContent=autoOn?'자동':'수동';b.setAttribute('aria-pressed',autoOn);b.title=autoOn?'자동으로 넘기는 중 (누르면 수동)':'수동으로 넘겨요 (누르면 자동)';}
+function autoSched(){clearTimeout(autoT);const bar=$('abarI');bar.style.transition='none';bar.style.width='0';
+  if(!autoOn||!cur||$('reader').hidden)return;const s=seq(cur),it=s[idx];if(idx>=s.length-1)return;
+  let ms=6000;if(it.type==='page'){const n=it.p.t.join('').replace(/<[^>]+>/g,'').length;ms=Math.min(18000,Math.max(8000,4000+n*110));}
+  void bar.offsetWidth;bar.style.transition=`width ${ms}ms linear`;bar.style.width='100%';
+  autoT=setTimeout(()=>{if(!cur||$('reader').hidden)return;if(document.hidden||document.querySelector('.cmtOv:not([hidden])')){autoSched();return;}$('next').click();},ms);}
+$('autoBtn').onclick=()=>{autoOn=!autoOn;try{localStorage.setItem('seokAuto',autoOn?'1':'0');}catch(e){}autoUI();autoSched();};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoSched();});
+autoUI();
 $('prev').onclick=()=>{if(idx>0){idx--;draw();}};
 $('next').onclick=()=>{if(idx<seq(cur).length-1){idx++;draw();}};
 $('backBtn').onclick=()=>{location.hash='';};
