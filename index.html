@@ -105,6 +105,12 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
 .edForm label{color:var(--muted)}
 .edForm select,.edForm input[type=color]{font:16px var(--f-body);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-height:38px}
 .edForm input[type=color]{padding:2px;width:64px}
+.hairRow{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+.hairRow button{all:unset;cursor:pointer;flex:none;width:72px;scroll-snap-align:start;border:2px solid var(--line);border-radius:12px;background:#fffdf8;overflow:hidden;text-align:center}
+.hairRow button svg{display:block;width:100%;height:68px}
+.hairRow button span{display:block;font-family:var(--f-hand);font-size:.78rem;color:var(--muted);padding:2px 0 4px;background:var(--paper)}
+.hairRow button[aria-pressed="true"]{border-color:var(--gold)}.hairRow button[aria-pressed="true"] span{background:var(--gold);color:#fff}
+.hairRow button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .edChk{display:flex;flex-wrap:wrap;gap:12px}
 .edChk label{color:var(--fg);display:inline-flex;gap:5px;align-items:center}
 .edPhoto{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--f-body);font-size:.92rem;color:var(--muted)}
@@ -2087,15 +2093,20 @@ function edField(lbl,html){return `<label>${lbl}</label><div>${html}</div>`;}
 function edRenderForm(){const o=CHARREG[ED.name],d=Object.assign({},o,ED.draft);
   const col=(p,def)=>`<input type="color" data-p="${p}" value="${/^#[0-9a-f]{6}$/i.test(d[p]||'')?d[p]:def}">`;
   $('edForm').innerHTML=
-   edField('머리 모양',`<select data-p="hair">${HAIRS.map(([k,l])=>`<option value="${k}"${d.hair===k?' selected':''}>${l}</option>`).join('')}</select>`)+
+   `<label style="grid-column:1/-1">머리 모양</label><div class="hairRow" id="hairRow" style="grid-column:1/-1"></div>`+
    edField('머리색',col('hc','#2b2420'))+edField('피부색',col('skin',K.skin))+
    edField('윗옷 색',col('shirt','#8fb3d9'))+edField('아래옷 색',col('bc','#2f3e6b'))+
    (o.adult?edField('아래옷',`<select data-p="bottom"><option value="pants"${d.bottom!=='skirt'?' selected':''}>바지</option><option value="skirt"${d.bottom==='skirt'?' selected':''}>치마</option></select>`):'')+
    edField('나이 느낌',`<select data-p="old"><option value=""${!d.old?' selected':''}>젊게</option><option value="lite"${d.old==='lite'?' selected':''}>중년</option><option value="true"${d.old===true?' selected':''}>노년</option></select>`)+
    edField('',`<div class="edChk"><label><input type="checkbox" data-p="glasses"${d.glasses?' checked':''}> 안경</label><label><input type="checkbox" data-p="round"${d.round?' checked':''}> 둥근 얼굴</label>${o.adult?`<label><input type="checkbox" data-p="suit"${d.suit?' checked':''}> 정장</label>`:''}</div>`)+
    (d.suit?edField('넥타이 색',col('tie','#3f5f86')):'');
-  $('edForm').querySelectorAll('[data-p]').forEach(el=>el.oninput=el.onchange=()=>{const p=el.dataset.p;let v=el.type==='checkbox'?el.checked:el.value;if(p==='old')v=v===''?false:v==='true'?true:v;if(p==='bottom'&&v==='pants')v=CORIG[ED.name].bottom==='skirt'?'pants':CORIG[ED.name].bottom;ED.draft[p]=v;if(p==='suit')edRenderForm();edPreview();});
+  edHairRow();
+  $('edForm').querySelectorAll('[data-p]').forEach(el=>el.oninput=el.onchange=()=>{const p=el.dataset.p;let v=el.type==='checkbox'?el.checked:el.value;if(p==='old')v=v===''?false:v==='true'?true:v;if(p==='bottom'&&v==='pants')v=CORIG[ED.name].bottom==='skirt'?'pants':CORIG[ED.name].bottom;ED.draft[p]=v;if(p==='suit')edRenderForm();if(p==='hc'||p==='skin'||p==='glasses'||p==='old'||p==='round')edHairRow();edPreview();});
 }
+function edHairRow(){const o=CHARREG[ED.name],d=Object.assign({},o,ED.draft),row=$('hairRow');if(!row)return;const sl=row.scrollLeft;
+  row.innerHTML=HAIRS.map(([k,l])=>`<button type="button" data-h="${k}" aria-pressed="${d.hair===k}" title="${l}"><svg viewBox="28 34 144 144">${who(Object.assign({},d,{hair:k}),{x:100,y:330,s:1.6,face:'smile'})}</svg><span>${l}</span></button>`).join('');
+  row.scrollLeft=sl;row.querySelectorAll('button').forEach(b=>b.onclick=()=>{ED.draft.hair=b.dataset.h;row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));edPreview();});
+  const on=row.querySelector('[aria-pressed="true"]');if(on&&!sl)on.scrollIntoView({block:'nearest',inline:'center'});}
 function edPreview(){const n=ED.name,o=CHARREG[n],bak={};EDKEYS.forEach(p=>bak[p]=o[p]);Object.assign(o,ED.draft);
   const im=edImgs()[n]||CASTIMG[n];
   const fig=(x,pose,face,flip)=>who(o,{x,y:192,s:.95,face,pose,flip});
