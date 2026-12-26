@@ -82,6 +82,40 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
 .ccard .stg{display:flex;flex-wrap:wrap;gap:4px}
 .ccard .stg button{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:.95rem;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--fg)}
 .ccard .stg button[aria-pressed="true"]{background:var(--gold);color:#fff}
+ .ccard .tools{display:flex;gap:6px;flex-wrap:wrap}
+.ccard .tools button{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:.9rem;padding:3px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.ccard .tools button:hover,.ccard .tools button:focus-visible{border-color:var(--accent);color:var(--accent)}
+.ccard .por{position:relative}.ccard .por img{width:100%;height:100%;object-fit:cover;display:block}
+.ccard .badge{position:absolute;top:6px;left:6px;font-family:var(--f-hand);font-size:.8rem;background:var(--gold);color:#fff;border-radius:999px;padding:1px 8px}
+.edOv{position:fixed;inset:0;z-index:60;background:rgba(40,30,20,.5);display:flex;align-items:center;justify-content:center;padding:12px}
+.edOv[hidden]{display:none}
+.edBox{background:var(--paper);color:var(--fg);width:min(860px,100%);max-height:94vh;overflow:auto;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.edHd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
+.edHd h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.25rem}
+.edX{all:unset;cursor:pointer;font-size:1.5rem;line-height:1;padding:4px 8px;color:var(--muted)}
+.edBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;padding:16px 18px}
+.edPrev{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.edPrev .pv{background:#fffdf8;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:1/1}
+.edPrev .pv svg,.edPrev .pv img{width:100%;height:100%;display:block;object-fit:cover}
+.edPrev .pv.wide{grid-column:1/-1;aspect-ratio:2/1}
+.edStg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.edStg button{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:.95rem;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--fg)}
+.edStg button[aria-pressed="true"]{background:var(--gold);color:#fff}
+.edForm{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;align-items:center;font-family:var(--f-body);font-size:.95rem}
+.edForm label{color:var(--muted)}
+.edForm select,.edForm input[type=color]{font:16px var(--f-body);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-height:38px}
+.edForm input[type=color]{padding:2px;width:64px}
+.edChk{display:flex;flex-wrap:wrap;gap:12px}
+.edChk label{color:var(--fg);display:inline-flex;gap:5px;align-items:center}
+.edPhoto{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--f-body);font-size:.92rem;color:var(--muted)}
+.edPhoto .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.edBtn{all:unset;cursor:pointer;font-family:var(--f-hand);font-size:1rem;padding:7px 16px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);text-align:center}
+.edBtn.main{background:var(--accent);color:#fff}
+.edBtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.edFt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px 18px 16px;border-top:1px solid var(--line)}
+.edMsg{flex-basis:100%;font-size:.9rem;color:var(--accent);font-family:var(--f-body);min-height:1em;text-align:right}
+.edCopy{width:100%;min-height:90px;font:13px/1.5 ui-monospace,monospace;margin-top:8px;display:none}
+@media (max-width:700px){.edBody{grid-template-columns:1fr}.edPrev{grid-template-columns:1fr 1fr 1fr}.edPrev .pv.wide{grid-column:auto;aspect-ratio:1/1}}
 .ccard .eps{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
 .ccard .eps a{font-family:var(--f-hand);font-size:.95rem;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:1px 7px}
 .ccard .eps a:hover{background:var(--accent);color:#fff}
@@ -260,6 +294,18 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.6
     <div class="cbar"><a class="back" href="#">← 책장으로</a><h2>등장인물</h2><span></span></div>
     <p class="cintro">석이의 그림책에 나오는 사람들이에요. 시절 버튼을 누르면 그때 모습으로 바뀌고, 아래 화 번호를 누르면 그 이야기로 가요.</p>
     <div id="castList"></div>
+    <div class="edOv" id="edOv" hidden><div class="edBox" role="dialog" aria-modal="true" aria-labelledby="edT">
+      <div class="edHd"><h3 id="edT">인물 수정</h3><button class="edX" id="edX" type="button" aria-label="닫기">×</button></div>
+      <div class="edBody">
+        <div><div class="edPrev" id="edPrev"></div>
+          <div class="edPhoto"><b style="color:var(--fg)">사진·그림 붙이기</b><br>다른 앱에서 만든 그림이나 사진을 이 시절의 초상으로 쓸 수 있어요. 그림책 장면 속 인물은 붙인 이미지를 참고해 Claude가 다시 그려 드려요.
+            <div class="row"><label class="edBtn" for="edFile">이미지 고르기</label><input id="edFile" type="file" accept="image/*" hidden><button class="edBtn" id="edImgDel" type="button">이미지 빼기</button></div></div>
+        </div>
+        <div><div class="edStg" id="edStg"></div><div class="edForm" id="edForm"></div></div>
+      </div>
+      <div class="edFt"><button class="edBtn" id="edReset" type="button">원래대로</button><button class="edBtn" id="edSave" type="button">이 기기에 저장</button><button class="edBtn main" id="edCopy" type="button">변경 내용 복사</button>
+        <div class="edMsg" id="edMsg"></div><textarea class="edCopy" id="edCopyTa" readonly aria-label="변경 내용"></textarea></div>
+    </div></div>
   </section>
 
   <section id="chronView" hidden>
@@ -2024,10 +2070,62 @@ function renderChron(){
     const sub=String(b.sub).replace(/<br[^>]*>/g,' ');
     return hd+`<li><div class="cy">${CHRONY[b.id]||b.year}</div><a class="cth" href="#${b.id}" aria-hidden="true" tabindex="-1">${svg(SCENES[b.cover](),b.title).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</a><div class="ct"><a href="#${b.id}">${b.title}</a><p>${sub}</p><small>${b.no}화</small></div></li>`;}).join('');
 }
+/* ── 인물 수정 ── */
+const CHARREG={SEOK7,SEOK,SEOK90,SEOK95,SEOK27,SEOK35,SEOK41,SEOK50,SEOK55,JINA,JINA93,JINA95,JINA30,JINAW,JINA19,JINA55,YUNSEO,YS5,YS14,YUNSEO20,DAD_M,DAD_O,MOM7,FIL2,MIL,BRO95,SUNMI,KH,JIWON,JUHYUN,GIWON,RIVAL,TEACHER,KWAK,DOC16,TEAMLEAD,BOSS_G,HRDLEAD};
+const CASTIMG={};/* 확정된 초상 이미지: {SEOK95:'cast/seok95.jpg'} */
+const EDKEYS=['hair','hc','skin','shirt','bc','bottom','glasses','suit','tie','old','round'];
+const CORIG={};Object.entries(CHARREG).forEach(([k,o])=>{CORIG[k]={};EDKEYS.forEach(p=>CORIG[k][p]=o[p]);});
+const nameOf=o=>Object.keys(CHARREG).find(k=>CHARREG[k]===o);
+function edLoad(){try{return JSON.parse(localStorage.getItem('seokCastOvr')||'{}');}catch(e){return {};}}
+function edImgs(){try{return JSON.parse(localStorage.getItem('seokCastImg')||'{}');}catch(e){return {};}}
+function edApply(name,ovr){const o=CHARREG[name];if(!o)return;EDKEYS.forEach(p=>{if(CORIG[name][p]===undefined)delete o[p];else o[p]=CORIG[name][p];});Object.assign(o,ovr||{});}
+(()=>{const all=edLoad();Object.keys(all).forEach(k=>edApply(k,all[k]));})();
+const portraitOf=o=>{const n=nameOf(o),im=edImgs()[n]||CASTIMG[n];return im?`<img src="${im}" alt="">`:portrait([o]);};
+const HAIRS=[['bowl','바가지'],['short','짧은 머리'],['crew','스포츠'],['crewO','스포츠(희끗)'],['side','옆가르마'],['pomp','올린 머리'],['swept','넘긴 머리'],['bob','단발'],['bang','앞머리 단발'],['long','긴 머리'],['longf','긴 생머리'],['perm','파마'],['wavy','웨이브'],['tied','묶은 머리'],['pony','포니테일']].filter(([k])=>HAIR[k]);
+let ED={card:null,stages:[],si:0,name:null,draft:{}};
+function edField(lbl,html){return `<label>${lbl}</label><div>${html}</div>`;}
+function edRenderForm(){const o=CHARREG[ED.name],d=Object.assign({},o,ED.draft);
+  const col=(p,def)=>`<input type="color" data-p="${p}" value="${/^#[0-9a-f]{6}$/i.test(d[p]||'')?d[p]:def}">`;
+  $('edForm').innerHTML=
+   edField('머리 모양',`<select data-p="hair">${HAIRS.map(([k,l])=>`<option value="${k}"${d.hair===k?' selected':''}>${l}</option>`).join('')}</select>`)+
+   edField('머리색',col('hc','#2b2420'))+edField('피부색',col('skin',K.skin))+
+   edField('윗옷 색',col('shirt','#8fb3d9'))+edField('아래옷 색',col('bc','#2f3e6b'))+
+   (o.adult?edField('아래옷',`<select data-p="bottom"><option value="pants"${d.bottom!=='skirt'?' selected':''}>바지</option><option value="skirt"${d.bottom==='skirt'?' selected':''}>치마</option></select>`):'')+
+   edField('나이 느낌',`<select data-p="old"><option value=""${!d.old?' selected':''}>젊게</option><option value="lite"${d.old==='lite'?' selected':''}>중년</option><option value="true"${d.old===true?' selected':''}>노년</option></select>`)+
+   edField('',`<div class="edChk"><label><input type="checkbox" data-p="glasses"${d.glasses?' checked':''}> 안경</label><label><input type="checkbox" data-p="round"${d.round?' checked':''}> 둥근 얼굴</label>${o.adult?`<label><input type="checkbox" data-p="suit"${d.suit?' checked':''}> 정장</label>`:''}</div>`)+
+   (d.suit?edField('넥타이 색',col('tie','#3f5f86')):'');
+  $('edForm').querySelectorAll('[data-p]').forEach(el=>el.oninput=el.onchange=()=>{const p=el.dataset.p;let v=el.type==='checkbox'?el.checked:el.value;if(p==='old')v=v===''?false:v==='true'?true:v;if(p==='bottom'&&v==='pants')v=CORIG[ED.name].bottom==='skirt'?'pants':CORIG[ED.name].bottom;ED.draft[p]=v;if(p==='suit')edRenderForm();edPreview();});
+}
+function edPreview(){const n=ED.name,o=CHARREG[n],bak={};EDKEYS.forEach(p=>bak[p]=o[p]);Object.assign(o,ED.draft);
+  const im=edImgs()[n]||CASTIMG[n];
+  const fig=(x,pose,face,flip)=>who(o,{x,y:192,s:.95,face,pose,flip});
+  $('edPrev').innerHTML=`<div class="pv">${portrait([o])}</div><div class="pv">${im?`<img src="${im}" alt="붙인 이미지">`:'<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#f3eee4"/><text x="100" y="96" text-anchor="middle" font-size="15" fill="#9a8e80">붙인 이미지</text><text x="100" y="118" text-anchor="middle" font-size="15" fill="#9a8e80">없음</text></svg>'}</div><div class="pv wide"><svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#fffdf8"/>${fig(80,'stand','smile')}${fig(200,'cheer','grin')}${fig(320,'hands','happy',true)}</svg></div>`;
+  EDKEYS.forEach(p=>{if(bak[p]===undefined)delete o[p];else o[p]=bak[p];});}
+function edOpen(gi,ci){const c=CAST[gi][1][ci];ED.card=c;ED.stages=c[2].filter(([o])=>o!=='dogs');if(!ED.stages.length)return;ED.si=Math.min(ED.stages.length>3?1:0,ED.stages.length-1);
+  $('edT').textContent=`인물 수정 · ${c[0]}`;edPick(ED.si);$('edMsg').textContent='';$('edCopyTa').style.display='none';$('edOv').hidden=false;}
+function edPick(i){ED.si=i;ED.name=nameOf(ED.stages[i][0]);ED.draft={};
+  $('edStg').innerHTML=ED.stages.length>1?ED.stages.map(([,l],k)=>`<button type="button" data-k="${k}" aria-pressed="${k===i}">${l||'기본'}</button>`).join(''):'';
+  $('edStg').querySelectorAll('button').forEach(b=>b.onclick=()=>edPick(+b.dataset.k));edRenderForm();edPreview();}
+function edCloseRefresh(){$('edOv').hidden=true;renderCast();}
+$('edX').onclick=edCloseRefresh;$('edOv').addEventListener('click',e=>{if(e.target===$('edOv'))edCloseRefresh();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('edOv').hidden)edCloseRefresh();});
+$('edReset').onclick=()=>{const all=edLoad();delete all[ED.name];try{localStorage.setItem('seokCastOvr',JSON.stringify(all));}catch(e){}edApply(ED.name,{});ED.draft={};edRenderForm();edPreview();$('edMsg').textContent='이 시절 모습을 원래대로 되돌렸어요.';};
+$('edSave').onclick=()=>{const all=edLoad(),cur0=all[ED.name]||{};const merged=Object.assign({},cur0,ED.draft);all[ED.name]=merged;try{localStorage.setItem('seokCastOvr',JSON.stringify(all));}catch(e){}edApply(ED.name,merged);ED.draft={};edPreview();$('edMsg').textContent='이 기기에 저장했어요. 모든 화의 그림에 바로 적용돼요. 모두에게 반영하려면 [변경 내용 복사]를 눌러 Claude에게 보내 주세요.';};
+function edChangeText(){const all=edLoad(),imgs=edImgs();if(Object.keys(ED.draft).length)all[ED.name]=Object.assign({},all[ED.name]||{},ED.draft);
+  const lines=[];Object.keys(CHARREG).forEach(k=>{const ch=all[k],diff={};if(ch)Object.keys(ch).forEach(p=>{if(ch[p]!==CORIG[k][p])diff[p]=ch[p];});
+    const card=CAST.flatMap(([,l])=>l).find(c=>c[2].some(([o])=>o===CHARREG[k]));const st=card?card[2].find(([o])=>o===CHARREG[k])[1]:'';
+    if(Object.keys(diff).length||imgs[k])lines.push(`- ${card?card[0]:k}${st?` (${st})`:''} [${k}]: ${Object.keys(diff).length?JSON.stringify(diff):'모습 변경 없음'}${imgs[k]?' · 이미지 붙임 (채팅에 같은 이미지를 첨부해 주세요)':''}`);});
+  return lines.length?`석이의 그림책장 인물 수정 요청\n${lines.join('\n')}`:'';}
+$('edCopy').onclick=async()=>{const t=edChangeText();if(!t){$('edMsg').textContent='아직 바뀐 내용이 없어요.';return;}const ta=$('edCopyTa');ta.value=t;
+  try{await navigator.clipboard.writeText(t);$('edMsg').textContent='복사했어요. Claude 채팅에 붙여 넣어 주세요.';}catch(e){ta.style.display='block';ta.focus();ta.select();$('edMsg').textContent='아래 글을 길게 눌러 복사해 주세요.';}};
+$('edFile').onchange=()=>{const f=$('edFile').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=480,r=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const url=c.toDataURL('image/jpeg',.85),imgs=edImgs();imgs[ED.name]=url;try{localStorage.setItem('seokCastImg',JSON.stringify(imgs));$('edMsg').textContent='이미지를 이 시절 초상으로 붙였어요.';}catch(e){$('edMsg').textContent='이미지를 저장할 공간이 부족해요. 더 작은 이미지를 골라 주세요.';}edPreview();};im.src=rd.result;};rd.readAsDataURL(f);$('edFile').value='';};
+$('edImgDel').onclick=()=>{const imgs=edImgs();delete imgs[ED.name];try{localStorage.setItem('seokCastImg',JSON.stringify(imgs));}catch(e){}edPreview();$('edMsg').textContent='붙인 이미지를 뺐어요.';};
 function renderCast(){
   const epLinks=e=>{const L=e==='all'?BOOKS.map(b=>b.no):e;return L.filter(n=>BOOKS.some(b=>b.no===n)).sort((a,b)=>a-b).map(n=>{const b=BOOKS.find(x=>x.no===n);return `<a href="#${b.id}" title="${b.title}">${n}화</a>`;}).join('');};
-  $('castList').innerHTML=CAST.map(([g,list],gi)=>`<h3 class="cgroup">${g}</h3><div class="cgrid">${list.map(([n,r,st,e],ci)=>`<div class="ccard" data-g="${gi}" data-c="${ci}"><div class="por">${portrait([st[st.length>3?Math.min(1,st.length-1):0][0]])}</div><h3>${n}</h3><p class="role">${r}</p>${st.length>1?`<div class="stg">${st.map(([,l],si)=>`<button data-s="${si}" aria-pressed="${si===(st.length>3?Math.min(1,st.length-1):0)}">${l}</button>`).join('')}</div>`:''}<div class="eps">${epLinks(e)}</div></div>`).join('')}</div>`).join('');
-  $('castList').querySelectorAll('.stg button').forEach(bt=>bt.onclick=()=>{const c=bt.closest('.ccard'),st=CAST[c.dataset.g][1][c.dataset.c][2][bt.dataset.s];c.querySelector('.por').innerHTML=portrait([st[0]]);c.querySelectorAll('.stg button').forEach(x=>x.setAttribute('aria-pressed',x===bt));});
+  $('castList').innerHTML=CAST.map(([g,list],gi)=>`<h3 class="cgroup">${g}</h3><div class="cgrid">${list.map(([n,r,st,e],ci)=>`<div class="ccard" data-g="${gi}" data-c="${ci}"><div class="por">${st[0][0]==='dogs'?portrait(['dogs']):portraitOf(st[st.length>3?Math.min(1,st.length-1):0][0])}${Object.keys(edLoad()).some(k=>st.some(([o])=>o===CHARREG[k]))?'<span class="badge">수정됨</span>':''}</div><h3>${n}</h3><p class="role">${r}</p>${st.length>1?`<div class="stg">${st.map(([,l],si)=>`<button data-s="${si}" aria-pressed="${si===(st.length>3?Math.min(1,st.length-1):0)}">${l}</button>`).join('')}</div>`:''}${st[0][0]==='dogs'?'':'<div class="tools"><button type="button" class="edOpen">수정</button></div>'}<div class="eps">${epLinks(e)}</div></div>`).join('')}</div>`).join('');
+  $('castList').querySelectorAll('.edOpen').forEach(b=>b.onclick=()=>{const c=b.closest('.ccard');edOpen(+c.dataset.g,+c.dataset.c);});
+  $('castList').querySelectorAll('.stg button').forEach(bt=>bt.onclick=()=>{const c=bt.closest('.ccard'),st=CAST[c.dataset.g][1][c.dataset.c][2][bt.dataset.s];c.querySelector('.por').innerHTML=portraitOf(st[0]);c.querySelectorAll('.stg button').forEach(x=>x.setAttribute('aria-pressed',x===bt));});
 }
 function route(){
   const id=location.hash.slice(1),b=BOOKS.find(x=>x.id===id);
